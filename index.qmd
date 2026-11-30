@@ -1,0 +1,17 @@
+---
+title: "Caitlin Jones PSY6422 Project"
+format: html
+editor: visual
+---
+
+# Title 
+
+## Data Origin
+
+## Research Question
+
+## Data Preparation
+
+## Visualisation
+
+## Summary
