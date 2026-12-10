@@ -61,15 +61,27 @@ sdata <- read_excel("data.xlsx", skip=8)
 head(sdata)
 ```
 
-The first step of data preparation was to remove the years that were not being analysed in this project. In addition, from the initial view of the data it can be seen that the age group 10 to 14 are missing a lot of data due to there being less than 20 deaths across the majority of the years. Therefore, in this case the 10 to 14 age group was removed.
+The first step of data preparation was to remove the years that were not being analysed in this project. In addition, from the initial view of the data it can be seen that the age group 10 to 14 are missing a lot of data due to there being less than 20 deaths across the majority of the years. Therefore, in this case the 10 to 14 age group was removed. This code can be adjusted if different years and or age groups wanted to be included or excluded in the analysis.
 
 ```{r}
 #| message: false
 #| warning: false
 #Selecting the appropriate years
 sdata_clean <- sdata [, -c(2:40)]
-#Removing to 10 to 14 age group
+#Removing the 10:14 age group
 sdata_clean <- sdata_clean |>  filter (`Age Group` != "10 to 14")
+```
+
+At this stage the data needs to be given the correct data types and converted to a long data format in order for it to work with ggplot2.
+
+```{r}
+
+```
+
+Lastly, the column name "Age Group" needs cleaning for it to run smoothly within the code. To do this it needs renaming to "Age_Group" so there a no spaces between the words.
+
+```{r}
+
 ```
 
 ## Visualisation

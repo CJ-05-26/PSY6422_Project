@@ -109,7 +109,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Title</h1>
 <section id="sensitive-content" class="level2">
 <h2 class="anchored" data-anchor-id="sensitive-content">Sensitive Content</h2>
-<p>Content Warning: This project outlines and discusses the rates of Suicide in England and Wales by age range. If you feel you need support please visit <a href="https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/">“NHS suicide support”</a> or <a href="https://www.samaritans.org/how-we-can-help/contact-samaritan/">“Samaritans”</a>.</p>
+<p>Content Warning: This project discusses a sensitive topic and outlines the rates of Suicide in England and Wales by age range.</p>
+<p>If you feel you need support please visit <a href="https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/">“NHS suicide support”</a> or <a href="https://www.samaritans.org/how-we-can-help/contact-samaritan/">“Samaritans”</a>.</p>
 </section>
 <section id="data-origin" class="level2">
 <h2 class="anchored" data-anchor-id="data-origin">Data Origin</h2>
@@ -125,23 +126,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Before loading in the data load in the relevant packages using library(). If you do not have the packages installed use install.packages() and then load the packages using library().</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Installing relevant packages</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"here"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"dplyr"</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"readxl"</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"plotly"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"dplyr"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"readxl"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"plotly"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load in relevant packages</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>The data set is loaded in at row 9 as this removes the notes at the begining of the original excel file that are not necessary to create the visualisation.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Loading in the data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Loading in the data starting from row 9</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sdata <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data.xlsx"</span>, <span class="at">skip=</span><span class="dv">8</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Viewing the data</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sdata)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 46
+  `Age Group` `1981`     `1982` `1983` `1984` `1985` `1986` `1987` `1988` `1989`
+  &lt;chr&gt;       &lt;chr&gt;      &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; 
+1 10 to 14    [u]        [u]    [u]    [u]    [u]    [u]    [u]    [u]    [u]   
+2 15 to 19    4.5999999… 3.6    3.8    4.099… 4.3    4.7    5.5    6.3    6     
+3 20 to 24    9.1999999… 8.9    8.800… 8.5    9.800… 10.5   11.5   13     12.4  
+4 25 to 29    12.1       12.3   11     11.1   11.5   11.7   11.5   12.4   12.8  
+5 30 to 34    12.1       12.2   11.6   12.2   13.4   12.9   13.7   14.8   13.8  
+6 35 to 39    13.6       12.9   13.8   13.9   12.9   13.1   13.2   16     13.9  
+# ℹ 36 more variables: `1990` &lt;chr&gt;, `1991` &lt;chr&gt;, `1992` &lt;chr&gt;, `1993` &lt;chr&gt;,
+#   `1994` &lt;chr&gt;, `1995` &lt;chr&gt;, `1996` &lt;chr&gt;, `1997` &lt;chr&gt;, `1998` &lt;chr&gt;,
+#   `1999` &lt;chr&gt;, `2000` &lt;chr&gt;, `2001` &lt;chr&gt;, `2002` &lt;chr&gt;, `2003` &lt;chr&gt;,
+#   `2004` &lt;chr&gt;, `2005` &lt;chr&gt;, `2006` &lt;chr&gt;, `2007` &lt;chr&gt;, `2008` &lt;chr&gt;,
+#   `2009` &lt;chr&gt;, `2010` &lt;chr&gt;, `2011` &lt;chr&gt;, `2012` &lt;chr&gt;, `2013` &lt;chr&gt;,
+#   `2014` &lt;chr&gt;, `2015` &lt;chr&gt;, `2016` &lt;chr&gt;, `2017` &lt;chr&gt;, `2018` &lt;chr&gt;,
+#   `2019` &lt;chr&gt;, `2020` &lt;chr&gt;, `2021` &lt;chr&gt;, `2022` &lt;chr&gt;, `2023` &lt;dbl&gt;, …</code></pre>
 </div>
+</div>
+<p>The first step of data preparation was to remove the years that were not being analysed in this project. In addition, from the initial view of the data it can be seen that the age group 10 to 14 are missing a lot of data due to there being less than 20 deaths across the majority of the years. Therefore, in this case the 10 to 14 age group was removed. This code can be adjusted if different years and or age groups wanted to be included or excluded in the analysis.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Selecting the appropriate years</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sdata_clean <span class="ot">&lt;-</span> sdata [, <span class="sc">-</span><span class="fu">c</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">40</span>)]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Removing to 10 to 14 age group</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>sdata_clean <span class="ot">&lt;-</span> sdata_clean <span class="sc">|&gt;</span>  <span class="fu">filter</span> (<span class="st">`</span><span class="at">Age Group</span><span class="st">`</span> <span class="sc">!=</span> <span class="st">"10 to 14"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>At this stage the data needs to be given the correct data types and converted to a long data format in order for it to work with ggplot2.</p>
+<p>Lastly, the column name “Age Group” needs cleaning for it to run smoothly within the code. To do this it needs renaming to “Age_Group” so there a no spaces between the words.</p>
 </section>
 <section id="visualisation" class="level2">
 <h2 class="anchored" data-anchor-id="visualisation">Visualisation</h2>
