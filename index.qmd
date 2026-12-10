@@ -72,16 +72,31 @@ sdata_clean <- sdata [, -c(2:40)]
 sdata_clean <- sdata_clean |>  filter (`Age Group` != "10 to 14")
 ```
 
-At this stage the data needs to be given the correct data types and converted to a long data format in order for it to work with ggplot2.
+At this stage the data needed to be allocated the correct data types and converted to a long data format in order for it to work with ggplot2.
 
 ```{r}
+#| message: false
+#| warning: false
+#Mutating from character to numeric
+sdata_clean <- sdata_clean %>%
+  mutate_at(vars("2020", "2021", "2022", "2023", "2024", "2025"), as.numeric)
 
+#Converting to long format
+sdata_long <- sdata_clean %>%   
+  pivot_longer(
+    cols = c("2020", "2021", "2022", "2023", "2024", "2025"), # Columns to be collapsed
+    names_to = "Year", # Name of the new column that holds the old column names
+    values_to = "Suicide_Rate" # Name of the new column that holds the values
+  ) 
 ```
 
-Lastly, the column name "Age Group" needs cleaning for it to run smoothly within the code. To do this it needs renaming to "Age_Group" so there a no spaces between the words.
+Lastly, the column name "Age Group" needed to be cleaned for it to run smoothly within the code. To do this it needs renaming to "Age_Group" so there is no space between the words.
 
 ```{r}
-
+#| message: false
+#| warning: false
+#Renaming to an appropriate format
+sdata_long <- rename(sdata_long, Age_Group = 'Age Group')
 ```
 
 ## Visualisation
