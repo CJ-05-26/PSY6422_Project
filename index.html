@@ -114,8 +114,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="data-origin" class="level2">
 <h2 class="anchored" data-anchor-id="data-origin">Data Origin</h2>
-<p>The data set used for this project was sourced from the Office for National Statistics who collect and analyse a range of statistics relating to the United Kingdom’s society, economy and population. From this source the statistical bulletin called <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/suicidesintheunitedkingdom/1981to2025">“Suicides in England and Wales: 1981 to 2025”</a> was located. The data for this project was downloaded from the section titled “6. Suicide registrations by age”. The initial data set represented the age-specific rate for suicide deaths registered per 100,000 people from 1981 to 2025. The age-specific suicide rates were calculated based on five-year age groups from 10 years old up until 90 and over. It is stated that unreliable rates and rates those with fewer than 20 deaths were excluded and this can be seen in the RAW data below where values are presented as [u].</p>
-<p>head(sdata)</p>
+<p>The data set used for this project was sourced from the Office for National Statistics (OFNS) who collect and analyse a range of statistics relating to the United Kingdom’s society, economy and population. From this source the statistical bulletin called <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/suicidesintheunitedkingdom/1981to2025">“Suicides in England and Wales: 1981 to 2025”</a> was located. The data for this project was downloaded from the section titled “6. Suicide registrations by age”. The initial data set represented the age-specific rate for suicide deaths registered per 100,000 people from 1981 to 2025. The age-specific suicide rates were calculated based on five-year age groups from 10 years old up until 90 and over. It is stated that unreliable rates and rates those with fewer than 20 deaths were excluded in the OFNS analysis. It is to be noted that the OFNS only receives a death record after the registration has been completed and therefore the time between the occurrence of the death and registration is varied. In cases of suicide the time between occurrence and registration can be even longer because an inquest is required. This means that some suicides are not registered in the same year that they occurred and this should be taken into consideration when interpreting this data set.</p>
 </section>
 <section id="research-question" class="level2">
 <h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
@@ -171,8 +170,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Removing the 10:14 age group</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>sdata_clean <span class="ot">&lt;-</span> sdata_clean <span class="sc">|&gt;</span>  <span class="fu">filter</span> (<span class="st">`</span><span class="at">Age Group</span><span class="st">`</span> <span class="sc">!=</span> <span class="st">"10 to 14"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>At this stage the data needs to be given the correct data types and converted to a long data format in order for it to work with ggplot2.</p>
-<p>Lastly, the column name “Age Group” needs cleaning for it to run smoothly within the code. To do this it needs renaming to “Age_Group” so there a no spaces between the words.</p>
+<p>At this stage the data needed to be allocated the correct data types and converted to a long data format in order for it to work with ggplot2.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Mutating from character to numeric</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sdata_clean <span class="ot">&lt;-</span> sdata_clean <span class="sc">%&gt;%</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate_at</span>(<span class="fu">vars</span>(<span class="st">"2020"</span>, <span class="st">"2021"</span>, <span class="st">"2022"</span>, <span class="st">"2023"</span>, <span class="st">"2024"</span>, <span class="st">"2025"</span>), as.numeric)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Converting to long format</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>sdata_long <span class="ot">&lt;-</span> sdata_clean <span class="sc">%&gt;%</span>   </span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">"2020"</span>, <span class="st">"2021"</span>, <span class="st">"2022"</span>, <span class="st">"2023"</span>, <span class="st">"2024"</span>, <span class="st">"2025"</span>), <span class="co"># Columns to be collapsed</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"Year"</span>, <span class="co"># Name of the new column that holds the old column names</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"Suicide_Rate"</span> <span class="co"># Name of the new column that holds the values</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  ) </span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co">#Mutating Year to a factor</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>sdata_long<span class="sc">$</span>Year <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(sdata_long<span class="sc">$</span>Year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Lastly, the column name “Age Group” needed to be cleaned for it to run smoothly within the code. To do this it needs renaming to “Age_Group” so there is no space between the words.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Renaming to an appropriate format</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sdata_long <span class="ot">&lt;-</span> <span class="fu">rename</span>(sdata_long, <span class="at">Age_Group =</span> <span class="st">'Age Group'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>After preparing the data, it is in a much better format in order to begin data visualisation.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  Age_Group Year  Suicide_Rate
+  &lt;chr&gt;     &lt;fct&gt;        &lt;dbl&gt;
+1 15 to 19  2020           4.8
+2 15 to 19  2021           6.3
+3 15 to 19  2022           5.2
+4 15 to 19  2023           5.5
+5 15 to 19  2024           5.9
+6 15 to 19  2025           5.5</code></pre>
+</div>
+</div>
 </section>
 <section id="visualisation" class="level2">
 <h2 class="anchored" data-anchor-id="visualisation">Visualisation</h2>
