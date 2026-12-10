@@ -16,9 +16,7 @@ If you feel you need support please visit ["NHS suicide support"](https://www.nh
 
 ## Data Origin
 
-The data set used for this project was sourced from the Office for National Statistics who collect and analyse a range of statistics relating to the United Kingdom's society, economy and population. From this source the statistical bulletin called ["Suicides in England and Wales: 1981 to 2025"](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/suicidesintheunitedkingdom/1981to2025) was located. The data for this project was downloaded from the section titled "6. Suicide registrations by age". The initial data set represented the age-specific rate for suicide deaths registered per 100,000 people from 1981 to 2025. The age-specific suicide rates were calculated based on five-year age groups from 10 years old up until 90 and over. It is stated that unreliable rates and rates those with fewer than 20 deaths were excluded and this can be seen in the RAW data below where values are presented as \[u\].
-
-head(sdata)
+The data set used for this project was sourced from the Office for National Statistics (OFNS) who collect and analyse a range of statistics relating to the United Kingdom's society, economy and population. From this source the statistical bulletin called ["Suicides in England and Wales: 1981 to 2025"](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/suicidesintheunitedkingdom/1981to2025) was located. The data for this project was downloaded from the section titled "6. Suicide registrations by age". The initial data set represented the age-specific rate for suicide deaths registered per 100,000 people from 1981 to 2025. The age-specific suicide rates were calculated based on five-year age groups from 10 years old up until 90 and over. It is stated that unreliable rates and rates those with fewer than 20 deaths were excluded in the OFNS analysis. It is to be noted that the OFNS only receives a death record after the registration has been completed and therefore the time between the occurrence of the death and registration is varied. In cases of suicide the time between occurrence and registration can be even longer because an inquest is required. This means that some suicides are not registered in the same year that they occurred and this should be taken into consideration when interpreting this data set.
 
 ## Research Question
 
@@ -88,6 +86,9 @@ sdata_long <- sdata_clean %>%
     names_to = "Year", # Name of the new column that holds the old column names
     values_to = "Suicide_Rate" # Name of the new column that holds the values
   ) 
+
+#Mutating Year to a factor
+sdata_long$Year <- as.factor(sdata_long$Year)
 ```
 
 Lastly, the column name "Age Group" needed to be cleaned for it to run smoothly within the code. To do this it needs renaming to "Age_Group" so there is no space between the words.
@@ -97,6 +98,13 @@ Lastly, the column name "Age Group" needed to be cleaned for it to run smoothly 
 #| warning: false
 #Renaming to an appropriate format
 sdata_long <- rename(sdata_long, Age_Group = 'Age Group')
+```
+
+After preparing the data, it is in a much better format in order to begin data visualisation.
+
+```{r}
+#| echo: false
+head(sdata_long)
 ```
 
 ## Visualisation
