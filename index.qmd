@@ -10,7 +10,9 @@ mainfont: "serif"
 
 ## Sensitive Content
 
-Content Warning: This project outlines and discusses the rates of Suicide in England and Wales by age range. If you feel you need support please visit ["NHS suicide support"](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/) or ["Samaritans"](https://www.samaritans.org/how-we-can-help/contact-samaritan/).
+Content Warning: This project discusses a sensitive topic and outlines the rates of Suicide in England and Wales by age range.
+
+If you feel you need support please visit ["NHS suicide support"](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/) or ["Samaritans"](https://www.samaritans.org/how-we-can-help/contact-samaritan/).
 
 ## Data Origin
 
@@ -31,7 +33,6 @@ Before loading in the data load in the relevant packages using library(). If you
 #| message: false
 #| warning: false
 # Installing relevant packages
-install.packages("here")
 install.packages("tidyverse")
 install.packages("dplyr")
 install.packages("readxl")
@@ -42,11 +43,33 @@ install.packages("plotly")
 #| message: false
 #| warning: false
 # Load in relevant packages
-library(here)
 library(tidyverse)
 library(dplyr)
 library(readxl)
 library(plotly)
+```
+
+The data set is loaded in at row 9 as this removes the notes at the begining of the original excel file that are not necessary to create the visualisation.
+
+```{r}
+#| message: false
+#| warning: false
+#Loading in the data starting from row 9
+sdata <- read_excel("data.xlsx", skip=8)
+
+#Viewing the data
+head(sdata)
+```
+
+The first step of data preparation was to remove the years that were not being analysed in this project. In addition, from the initial view of the data it can be seen that the age group 10 to 14 are missing a lot of data due to there being less than 20 deaths across the majority of the years. Therefore, in this case the 10 to 14 age group was removed.
+
+```{r}
+#| message: false
+#| warning: false
+#Selecting the appropriate years
+sdata_clean <- sdata [, -c(2:40)]
+#Removing to 10 to 14 age group
+sdata_clean <- sdata_clean |>  filter (`Age Group` != "10 to 14")
 ```
 
 ## Visualisation
