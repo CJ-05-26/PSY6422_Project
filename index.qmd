@@ -24,10 +24,12 @@ Identifying what age groups have the highest rate of registered suicides provide
 
 ## Data Preparation
 
+Before loading in the data load in the relevant packages using library(). If you do not have the packages installed use install.packages() and then load the packages using library().
+
 ```{r}
+#| eval: false
 #| message: false
 #| warning: false
-#| eval: false
 # Installing relevant packages
 install.packages("here")
 install.packages("tidyverse")
