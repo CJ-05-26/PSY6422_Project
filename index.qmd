@@ -1,16 +1,51 @@
 ---
-title: "Caitlin Jones PSY6422 Project"
+title: "PSY6422 Project"
 format: html
 editor: visual
+theme: cosmo
+mainfont: "serif"
 ---
 
-# Title 
+# Title
+
+## Sensitive Content
+
+Content Warning: This project outlines and discusses the rates of Suicide in England and Wales by age range. If you feel you need support please visit ["NHS suicide support"](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/) or ["Samaritans"](https://www.samaritans.org/how-we-can-help/contact-samaritan/).
 
 ## Data Origin
 
+The data set used for this project was sourced from the Office for National Statistics who collect and analyse a range of statistics relating to the United Kingdom's society, economy and population. From this source the statistical bulletin called ["Suicides in England and Wales: 1981 to 2025"](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/suicidesintheunitedkingdom/1981to2025) was located. The data for this project was downloaded from the section titled "6. Suicide registrations by age". The initial data set represented the age-specific rate for suicide deaths registered per 100,000 people from 1981 to 2025. The age-specific suicide rates were calculated based on five-year age groups from 10 years old up until 90 and over. It is stated that unreliable rates and rates those with fewer than 20 deaths were excluded and this can be seen in the RAW data below where values are presented as \[u\].
+
+head(sdata)
+
 ## Research Question
 
+Identifying what age groups have the highest rate of registered suicides provides insight into where increased mental health resources need to be allocated. Therefore, this project aims to investigate the suicide rates in England and Wales from 2020 to 2025 based on age range. The visualisation aims to address the research question of what age group or groups are currently most at risk of suicide in England and Wales? Furthermore, the visualisation will aim to highlight the most current rates of suicide from 2025 while also showing if the most at risk age group has stayed the same over the past 5 years.
+
 ## Data Preparation
+
+```{r}
+#| message: false
+#| warning: false
+#| eval: false
+# Installing relevant packages
+install.packages("here")
+install.packages("tidyverse")
+install.packages("dplyr")
+install.packages("readxl")
+install.packages("plotly")
+```
+
+```{r}
+#| message: false
+#| warning: false
+# Load in relevant packages
+library(here)
+library(tidyverse)
+library(dplyr)
+library(readxl)
+library(plotly)
+```
 
 ## Visualisation
 

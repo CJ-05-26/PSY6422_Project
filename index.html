@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Caitlin Jones PSY6422 Project</title>
+<title>PSY6422 Project</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="index_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="index_files/libs/bootstrap/bootstrap-943e08653f4bd8ac7ab9292bfc489267.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-5ac589c44d53c1d8ebedbdb79910a033.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
 
 </head>
@@ -53,7 +53,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Caitlin Jones PSY6422 Project</h1>
+<h1 class="title">PSY6422 Project</h1>
 </div>
 
 
@@ -72,11 +72,18 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="title" class="level1">
 <h1>Title</h1>
+<section id="sensitive-content" class="level2">
+<h2 class="anchored" data-anchor-id="sensitive-content">Sensitive Content</h2>
+<p>Content Warning: This project outlines and discusses the rates of Suicide in England and Wales by age range. If you feel you need support please visit <a href="https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/">“NHS suicide support”</a> or <a href="https://www.samaritans.org/how-we-can-help/contact-samaritan/">“Samaritans”</a>.</p>
+</section>
 <section id="data-origin" class="level2">
 <h2 class="anchored" data-anchor-id="data-origin">Data Origin</h2>
+<p>The data set used for this project was sourced from the Office for National Statistics who collect and analyse a range of statistics relating to the United Kingdom’s society, economy and population. From this source the statistical bulletin called <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/suicidesintheunitedkingdom/1981to2025">“Suicides in England and Wales: 1981 to 2025”</a> was located. The data for this project was downloaded from the section titled “6. Suicide registrations by age”. The initial data set represented the age-specific rate for suicide deaths registered per 100,000 people from 1981 to 2025. The age-specific suicide rates were calculated based on five-year age groups from 10 years old up until 90 and over. It is stated that unreliable rates and rates those with fewer than 20 deaths were excluded and this can be seen in the RAW data below where values are presented as [u].</p>
+<p>head(sdata)</p>
 </section>
 <section id="research-question" class="level2">
 <h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
+<p>Identifying what age groups have the highest rate of registered suicides provides insight into where increased mental health resources need to be allocated. Therefore, this project aims to investigate the suicide rates in England and Wales from 2020 to 2025 based on age range. The visualisation aims to address the research question of what age group or groups are currently most at risk of suicide in England and Wales? Furthermore, the visualisation will aim to highlight the most current rates of suicide from 2025 while also showing if the most at risk age group has stayed the same over the past 5 years.</p>
 </section>
 <section id="data-preparation" class="level2">
 <h2 class="anchored" data-anchor-id="data-preparation">Data Preparation</h2>
