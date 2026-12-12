@@ -5,6 +5,7 @@ editor: visual
 theme: cosmo
 mainfont: "serif"
 lightbox: true
+code-overflow: scroll
 ---
 
 # Title
@@ -110,6 +111,8 @@ head(sdata_long)
 
 ## Visualisations
 
+quick comment beginning visualisation. You can click on each visualisation to see the figures on a bigger scale allowing you to see the x-axis more clearly.
+
 ### Visualisation 1
 
 ```{r}
@@ -123,16 +126,14 @@ sdata_boxplot <- ggplot(data = sdata_long,
   facet_wrap( ~ Year, ncol = 3, scales = "free") +
   theme_bw() + 
   theme(legend.position='none') +
-  theme(axis.text.x = element_text(size = 3.5),
-                      plot.title = element_text(size = 20, face = "bold"),
-                      plot.subtitle = element_text(size = 18)) 
+  theme(axis.text.x = element_text(size = 6,angle = 45, hjust = 1),
+                      plot.title = element_text(size = 15, face = "bold"),
+                      plot.subtitle = element_text(size = 12)) 
 
 ```
 
 ```{r}
 #| echo: false
-#| fig.width: 12
-#| fig.height: 8
 sdata_boxplot
 ```
 
@@ -151,15 +152,14 @@ sdata_scatter <- ggplot(sdata_long, aes(x = Age_Group, y = Suicide_Rate, colour 
        subtitle ="Suicide Rates by Age Group and Year") +
   theme_bw() +
   theme(axis.text = element_text(size = 10),
-                    plot.title = element_text(size = 20, face = "bold"),
-                    plot.subtitle = element_text(size = 18),
-                    axis.title = element_text(size = 14))
+                    plot.title = element_text(size = 15, face = "bold"),
+                    plot.subtitle = element_text(size = 12),
+                    axis.title = element_text(size = 10),
+                    axis.text.x = element_text(angle = 50, hjust = 1))
 ```
 
 ```{r}
 #| echo: false
-#| fig.width: 12
-#| fig.height: 8
 sdata_scatter
 ```
 
@@ -174,34 +174,45 @@ For the final visualisation I created a colour blind accessible colour scheme us
 colourblindsafepalette <- c("#D55E00", "#009E73", "#F0E442", "#56B4E9","#CC79A7", "#0072b2")
 ```
 
-comment here on why decided on spaghetti plot. comment here that width and height has been adjusted so can see full figure in the document. Add here changes to size in R where in full zoom the graphs axis text are bigger and the visualisation can be seen more clearly.
+comment here on why decided on spaghetti plot. comment here that width and height has been adjusted so can see full figure in the document. This was adjusted to .... to a point where th graph was not distorted too much but so the x axis could be at a easily readible size. To recreate the original graoh that was created in R .... Add here changes to size in R where in full zoom the graphs axis text are bigger and the visualisation can be seen more clearly. maybe could add block of theme in code below but do not run? say if copy code and replace the theme in final coding block to produce how the final visulation looks in R studio
 
 ```{r}
+
 sdata_spaghettiplot <- ggplot(data = sdata_long,
                                mapping = aes(x = Age_Group, y = Suicide_Rate, colour = Year, group = Year)) +
-  geom_line(aes(group = Year, text = paste("Year:", Year)), linewidth = 1, alpha = 0.4)+ 
+  geom_line(aes(group = Year, text = paste("Year:", Year)), linewidth = 0.8, alpha = 0.4)+ 
   geom_line(data = sdata_long |> 
-              filter(Year == 2025), linewidth = 1, alpha = 0.6)+ #filtering so 2025 line stands out
+              filter(Year == 2025), linewidth = 0.8, alpha = 0.6)+ #filtering so 2025 line stands out
   scale_colour_manual(values = colourblindsafepalette) +
+  guides(colour = guide_legend(override.aes = list(linewidth = 1)))+ #Adjusting legend symbol size
   labs(x = "Age Group", y= "Suicide Rate",
        title = "Suicide Rates in England and Wales from 2020 to 2025",
        subtitle ="Suicide Rates by Age Group and Year")+
   theme_minimal() +
   theme(
     text = element_text (family = "serif"),
-    plot.title = element_text(size = 24, face = "bold"),
-    plot.subtitle = element_text(face = "italic", size = 22), 
+    plot.title = element_text(size = 15, face = "bold"),
+    plot.subtitle = element_text(face = "italic", size = 14), 
     axis.line = element_line(colour = "#000"),
-    axis.text = element_text(size = 14, colour = "#000"),
-    axis.title = element_text(size = 16))
-
-#Ignore the warning it is necessary for the next set of code
+    axis.text = element_text(size = 11, colour = "#000"),
+    axis.text.x = element_text(angle = 50, hjust = 1),
+    axis.title = element_text(size = 13),
+    legend.text = element_text(size = 12),
+    legend.title = element_text (size= 12),
+    legend.key.size = unit(0.5, "cm")
+  )
 ```
 
 ```{r}
-#| fig.width: 15
-#| fig.height: 9
 sdata_spaghettiplot
+```
+
+After final . Making interactive to make it easier to see the exact suicide rate. Limitation of making it interactive means need to override theme else the figures initial theme means that when maned interactive the figure becomes two big and everything is overalyed. Therefore theme needs to be overriden to change the size of the figure.
+
+```{r}
+sdata_interactive <- ggplotly(sdata_spaghettiplot, 
+                              tooltip = c("x", "y", "text")) #Tooltip for hover information
+sdata_interactive
 ```
 
 ## Summary
