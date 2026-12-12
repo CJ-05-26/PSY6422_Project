@@ -4,6 +4,7 @@ format: html
 editor: visual
 theme: cosmo
 mainfont: "serif"
+lightbox: true
 ---
 
 # Title
@@ -107,6 +108,100 @@ After preparing the data, it is in a much better format in order to begin data v
 head(sdata_long)
 ```
 
-## Visualisation
+## Visualisations
+
+### Visualisation 1
+
+```{r}
+sdata_boxplot <- ggplot(data = sdata_long,
+                                 mapping = aes(x = Age_Group, y = Suicide_Rate, fill = Year)) + 
+  geom_col (position = "dodge", stat = "identity") +
+  labs(x = "Age Group", y = "Suicide Rate", fill ="",
+       title = "Suicide Rates in England and Wales from 2020 to 2025",
+       subtitle = "The Difference between Suicide Rates by Age Group across the Years") +
+  scale_fill_brewer(palette = "Dark2") +
+  facet_wrap( ~ Year, ncol = 3, scales = "free") +
+  theme_bw() + 
+  theme(legend.position='none') +
+  theme(axis.text.x = element_text(size = 3.5),
+                      plot.title = element_text(size = 20, face = "bold"),
+                      plot.subtitle = element_text(size = 18)) 
+
+```
+
+```{r}
+#| echo: false
+#| fig.width: 12
+#| fig.height: 8
+sdata_boxplot
+```
+
+Comment: visualisation not good so many x-axis all tightly packed would take a lot of changes to get the figure text size has to be small small if not overlap. It is a nice demonstration that all the years are quite similar in terms of suicide rates in each age group.
+
+### Visualisation 2
+
+```{r}
+sdata_scatter <- ggplot(sdata_long, aes(x = Age_Group, y = Suicide_Rate, colour = Year)) +
+  geom_point(size = 3, alpha = 0.5) + 
+  scale_colour_brewer(palette = "Dark2") +
+  geom_line(data = sdata_long |> 
+              filter(Year == 2025), aes(group = 1)) +
+  labs(x = "Age Group", y= "Suicide Rate",
+       title = "Suicide Rates in England and Wales from 2020 to 2025",
+       subtitle ="Suicide Rates by Age Group and Year") +
+  theme_bw() +
+  theme(axis.text = element_text(size = 10),
+                    plot.title = element_text(size = 20, face = "bold"),
+                    plot.subtitle = element_text(size = 18),
+                    axis.title = element_text(size = 14))
+```
+
+```{r}
+#| echo: false
+#| fig.width: 12
+#| fig.height: 8
+sdata_scatter
+```
+
+Better but I do not think it clearly shows the change and it is hard to match up the dots.
+
+### Final Visualisation
+
+For the final visualisation I created a colour blind accessible colour scheme using the ........ palette which I added to the plot to colour the legend based on year. Add explanation about x-axis and why it is this way round.
+
+```{r}
+#Creating a colour palette
+colourblindsafepalette <- c("#D55E00", "#009E73", "#F0E442", "#56B4E9","#CC79A7", "#0072b2")
+```
+
+comment here on why decided on spaghetti plot. comment here that width and height has been adjusted so can see full figure in the document. Add here changes to size in R where in full zoom the graphs axis text are bigger and the visualisation can be seen more clearly.
+
+```{r}
+sdata_spaghettiplot <- ggplot(data = sdata_long,
+                               mapping = aes(x = Age_Group, y = Suicide_Rate, colour = Year, group = Year)) +
+  geom_line(aes(group = Year, text = paste("Year:", Year)), linewidth = 1, alpha = 0.4)+ 
+  geom_line(data = sdata_long |> 
+              filter(Year == 2025), linewidth = 1, alpha = 0.6)+ #filtering so 2025 line stands out
+  scale_colour_manual(values = colourblindsafepalette) +
+  labs(x = "Age Group", y= "Suicide Rate",
+       title = "Suicide Rates in England and Wales from 2020 to 2025",
+       subtitle ="Suicide Rates by Age Group and Year")+
+  theme_minimal() +
+  theme(
+    text = element_text (family = "serif"),
+    plot.title = element_text(size = 24, face = "bold"),
+    plot.subtitle = element_text(face = "italic", size = 22), 
+    axis.line = element_line(colour = "#000"),
+    axis.text = element_text(size = 14, colour = "#000"),
+    axis.title = element_text(size = 16))
+
+#Ignore the warning it is necessary for the next set of code
+```
+
+```{r}
+#| fig.width: 15
+#| fig.height: 9
+sdata_spaghettiplot
+```
 
 ## Summary
