@@ -111,12 +111,12 @@ head(sdata_long)
 
 ## Visualisations
 
-quick comment beginning visualisation. You can click on each visualisation to see the figures on a bigger scale allowing you to see the x-axis more clearly.
+All visualitions can be clicked on to view in a zoomed format. Add little intro/summary here...
 
 ### Visualisation 1
 
 ```{r}
-sdata_boxplot <- ggplot(data = sdata_long,
+sdata_bar <- ggplot(data = sdata_long,
                                  mapping = aes(x = Age_Group, y = Suicide_Rate, fill = Year)) + 
   geom_col (position = "dodge", stat = "identity") +
   labs(x = "Age Group", y = "Suicide Rate", fill ="",
@@ -126,7 +126,7 @@ sdata_boxplot <- ggplot(data = sdata_long,
   facet_wrap( ~ Year, ncol = 3, scales = "free") +
   theme_bw() + 
   theme(legend.position='none') +
-  theme(axis.text.x = element_text(size = 6,angle = 45, hjust = 1),
+  theme(axis.text.x = element_text(size = 6,angle = 45, hjust = 1), #Angling to fit x-axis
                       plot.title = element_text(size = 15, face = "bold"),
                       plot.subtitle = element_text(size = 12)) 
 
@@ -134,10 +134,10 @@ sdata_boxplot <- ggplot(data = sdata_long,
 
 ```{r}
 #| echo: false
-sdata_boxplot
+sdata_bar
 ```
 
-Comment: visualisation not good so many x-axis all tightly packed would take a lot of changes to get the figure text size has to be small small if not overlap. It is a nice demonstration that all the years are quite similar in terms of suicide rates in each age group.
+This visualisation isolates the suicide rates measured in each year from 2020 to 2025. It demonstrates that each year has a similar pattern of suicides in terms of age range. All years show an incline then a slight decline followed by another increase in suicide rates across age groups. In all years except 2020 the 50 to 54 age range displayed the highest suicide rate. This visualisation is helpful in showing the suicide rates in each year across age groups but the separation of the data to each year makes it hard to see the slight difference across the years . In addition, because the x-axis consists of 16 categorical variables when the data is separated into years it becomes difficult to read the axis. Therefore, the next step was to investigate whether a visualisation that plots the data together displays the data in a better way.
 
 ### Visualisation 2
 
@@ -163,7 +163,9 @@ sdata_scatter <- ggplot(sdata_long, aes(x = Age_Group, y = Suicide_Rate, colour 
 sdata_scatter
 ```
 
-Better but I do not think it clearly shows the change and it is hard to match up the dots.
+This visualisation shows the distribution of the data all together with each year identifiable by colour. The scatter plot shows nicely how each year is very similar to each other in terms of suicide rates but you can clearly see how the suicide rate changes in each year and age group. This visualisation shows the data in a clearer way and it is easier to see the difference between points. In the scatter plot it is easier to see that in certain year groups there are bigger changes between suicide rates across age groups. For example in most cases the points follow a flow with a steady increase and decrease but in 2020 there was a drop in suicide rates in the age group 40 to 44 before spiking back up in the 45 to 49 age group. The scatter plot aids in demonstrating sudden increases or decreases of suicide rates within each year group as the points show that they fall further from the flow of the majority of the data.
+
+To highlight the most current data set that was measured a line linking each data point for 2025 was added to the plot. This line brings the 2025 data set to the forefront of the plot and allows it to be the most important which is one of the aims of this project. It highlights the very top point demonstrating that the the most current at risk age group of suicide is 50 to 54 years. In the scatter plot you can also see that the suicide rate within this age group has been increasing each year since 2020. By adding this line it showed how it makes it easier to follow the data across the age groups for 2025 and therefore led to the decision of the use of a spaghetti plot as the final visualisation of the data set.
 
 ### Final Visualisation
 
@@ -177,7 +179,6 @@ colourblindsafepalette <- c("#D55E00", "#009E73", "#F0E442", "#56B4E9","#CC79A7"
 comment here on why decided on spaghetti plot. comment here that width and height has been adjusted so can see full figure in the document. This was adjusted to .... to a point where th graph was not distorted too much but so the x axis could be at a easily readible size. To recreate the original graoh that was created in R .... Add here changes to size in R where in full zoom the graphs axis text are bigger and the visualisation can be seen more clearly. maybe could add block of theme in code below but do not run? say if copy code and replace the theme in final coding block to produce how the final visulation looks in R studio
 
 ```{r}
-
 sdata_spaghettiplot <- ggplot(data = sdata_long,
                                mapping = aes(x = Age_Group, y = Suicide_Rate, colour = Year, group = Year)) +
   geom_line(aes(group = Year, text = paste("Year:", Year)), linewidth = 0.8, alpha = 0.4)+ 
@@ -203,15 +204,16 @@ sdata_spaghettiplot <- ggplot(data = sdata_long,
   )
 ```
 
-```{r}
-sdata_spaghettiplot
-```
-
-After final . Making interactive to make it easier to see the exact suicide rate. Limitation of making it interactive means need to override theme else the figures initial theme means that when maned interactive the figure becomes two big and everything is overalyed. Therefore theme needs to be overriden to change the size of the figure.
+After final . Making interactive to make it easier to see the exact suicide rate. Makes it easier to read.
 
 ```{r}
 sdata_interactive <- ggplotly(sdata_spaghettiplot, 
-                              tooltip = c("x", "y", "text")) #Tooltip for hover information
+                              tooltip = c("x", "y", "text")) |> #Tooltip for hover information
+                     layout(title = list(font = list(size=22), text = paste0(
+                      '<b>Suicide Rates in England and Wales from 2020 to 2025</b>',#Making the title bold
+                      '<br>',
+                      '<sup>',
+                      'Suicide Rates by Age Group and Year','</sup>'))) #Adding subtitle into interactive figure
 sdata_interactive
 ```
 
