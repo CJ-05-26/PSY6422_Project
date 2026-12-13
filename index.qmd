@@ -49,7 +49,7 @@ library(readxl)
 library(plotly)
 ```
 
-The data set is loaded in at row 9 as this removes the notes at the begining of the original excel file that are not necessary to create the visualisation.
+The data set is loaded in at row 9 as this removes the notes at the beggining of the original Excel file that are not necessary to create the visualisation.
 
 ```{r}
 #| message: false
@@ -176,14 +176,13 @@ For the final visualisation I created a colour blind accessible colour scheme us
 colourblindsafepalette <- c("#D55E00", "#009E73", "#F0E442", "#56B4E9","#CC79A7", "#0072b2")
 ```
 
-comment here on why decided on spaghetti plot. comment here that width and height has been adjusted so can see full figure in the document. This was adjusted to .... to a point where th graph was not distorted too much but so the x axis could be at a easily readible size. To recreate the original graoh that was created in R .... Add here changes to size in R where in full zoom the graphs axis text are bigger and the visualisation can be seen more clearly. maybe could add block of theme in code below but do not run? say if copy code and replace the theme in final coding block to produce how the final visulation looks in R studio
-
 ```{r}
 sdata_spaghettiplot <- ggplot(data = sdata_long,
                                mapping = aes(x = Age_Group, y = Suicide_Rate, colour = Year, group = Year)) +
   geom_line(aes(group = Year, text = paste("Year:", Year)), linewidth = 0.8, alpha = 0.4)+ 
   geom_line(data = sdata_long |> 
-              filter(Year == 2025), linewidth = 0.8, alpha = 0.6)+ #filtering so 2025 line stands out
+              filter(Year == 2025), linewidth = 0.8, alpha = 0.6,#filtering so 2025 line stands out
+            aes(group = Year, text = paste("Year:", Year)))+
   scale_colour_manual(values = colourblindsafepalette) +
   guides(colour = guide_legend(override.aes = list(linewidth = 1)))+ #Adjusting legend symbol size
   labs(x = "Age Group", y= "Suicide Rate",
@@ -202,6 +201,8 @@ sdata_spaghettiplot <- ggplot(data = sdata_long,
     legend.title = element_text (size= 12),
     legend.key.size = unit(0.5, "cm")
   )
+
+#Two warnings will pop up ignore these as the text aesthetic is for ggplotly
 ```
 
 After final . Making interactive to make it easier to see the exact suicide rate. Makes it easier to read.
@@ -217,4 +218,10 @@ sdata_interactive <- ggplotly(sdata_spaghettiplot,
 sdata_interactive
 ```
 
+Comment on what final graph shows and how it answers the research question.
+
 ## Summary
+
+Brief thoughts on what you have learnt, what you might do next if you had more time / more data
+
+Summary of how you used AI to complete your project. = used in accordance to guidelines and as a last resort if the solution to that error could not be found elsewhere.
