@@ -6,6 +6,8 @@
 
 This project analyses the suicide rates measured in England and Wales from 2020 to 2025 to visualise what age group or groups are currently most at risk of suicide in the hope to shed light on where increased mental health support is needed. The project is written in R using Quarto to produce a reproducible, self-contained HTML report.
 
+Live Website: <https://cj-05-26.github.io/PSY6422_Project/>
+
 ## Key Features
 
 - Data wrangling
@@ -22,7 +24,7 @@ RAW Data: data.xlsx
 
 Rendered Output File: index.html
 
-Project Quarto Document: index.qmd
+Quarto Document containing documentation and code: index.qmd
 
 ## Prerequisites
 
