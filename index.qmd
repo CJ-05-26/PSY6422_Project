@@ -199,7 +199,7 @@ sdata_spaghettiplot <- ggplot(data = sdata_long,
     legend.text = element_text(size = 12),
     legend.title = element_text (size= 12),
     legend.key.size = unit(0.5, "cm")
-  )
+  ) 
 #Two warnings will pop up ignore these as the text aesthetic is for ggplotly
 ```
 
