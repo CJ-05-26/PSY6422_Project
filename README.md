@@ -20,7 +20,7 @@ This project analyses the suicide rates measured in England and Wales from 2020 
 
 RAW Data: data.xlsx
 
-Project HTML: index.html
+Rendered Output File: index.html
 
 Project Quarto Document: index.qmd
 
