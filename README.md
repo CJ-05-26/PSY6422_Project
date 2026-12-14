@@ -31,9 +31,6 @@ To reproduce this analysis, you will need R and R studio installed. If you wish 
 To run the analysis you will need the packages listed below installed into R.
 
 ```{r}
-#| eval: false
-#| message: false
-#| warning: false
 install.packages("tidyverse")
 install.packages("dplyr")
 install.packages("readxl")
