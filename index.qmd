@@ -8,7 +8,7 @@ lightbox: true
 code-overflow: scroll
 ---
 
-# Title
+# Suicide Rates Across Age Groups in England and Wales: 2020 to 2025
 
 ## Sensitive Content
 
@@ -18,7 +18,7 @@ If you feel you need support please visit ["NHS suicide support"](https://www.nh
 
 ## Data Origin
 
-The data set used for this project was sourced from the Office for National Statistics (OFNS) who collect and analyse a range of statistics relating to the United Kingdom's society, economy and population. From this source the statistical bulletin called ["Suicides in England and Wales: 1981 to 2025"](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/suicidesintheunitedkingdom/1981to2025) was located. The data for this project was downloaded from the section titled "6. Suicide registrations by age". The initial data set represented the age-specific rate for suicide deaths registered per 100,000 people from 1981 to 2025. The age-specific suicide rates were calculated based on five-year age groups from 10 years old up until 90 and over. It is stated that unreliable rates and rates those with fewer than 20 deaths were excluded in the OFNS analysis. It is to be noted that the OFNS only receives a death record after the registration has been completed and therefore the time between the occurrence of the death and registration is varied. In cases of suicide the time between occurrence and registration can be even longer because an inquest is required. This means that some suicides are not registered in the same year that they occurred and this should be taken into consideration when interpreting this data set.
+The data set used for this project was sourced from the Office for National Statistics (OFNS) who collect and analyse a range of statistics relating to the United Kingdom's society, economy and population. From this source the statistical bulletin called ["Suicides in England and Wales: 1981 to 2025"](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/suicidesintheunitedkingdom/1981to2025) was located. The data for this project was downloaded from the section titled "6. Suicide registrations by age". The initial data set represented the age-specific rate for suicide deaths registered per 100,000 people from 1981 to 2025. The age-specific suicide rates were calculated based on five-year age groups from 10 years old up until 90 and over. It is stated that unreliable rates and rates those with fewer than 20 deaths were excluded in the OFNS analysis. It is to be noted that the OFNS only receives a death record after the registration has been completed and therefore the time between the occurrence of the death and registration is varied. In cases of suicide the time between occurrence and registration can be even longer because an inquest is required. This means that some suicides are not registered in the same year that they occurred, and this should be taken into consideration when interpreting this data set.
 
 ## Research Question
 
@@ -49,7 +49,7 @@ library(readxl)
 library(plotly)
 ```
 
-The data set is loaded in at row 9 as this removes the notes at the beggining of the original Excel file that are not necessary to create the visualisation.
+The data set was loaded in starting at row 9 as this removes the notes at the beginning of the original Excel file that are not necessary to create the visualisation.
 
 ```{r}
 #| message: false
@@ -61,7 +61,7 @@ sdata <- read_excel("data.xlsx", skip=8)
 head(sdata)
 ```
 
-The first step of data preparation was to remove the years that were not being analysed in this project. In addition, from the initial view of the data it can be seen that the age group 10 to 14 are missing a lot of data due to there being less than 20 deaths across the majority of the years. Therefore, in this case the 10 to 14 age group was removed. This code can be adjusted if different years and or age groups wanted to be included or excluded in the analysis.
+The first step of data preparation was to remove the years that were not being analysed in this project. In addition, from the initial view of the data the age group 10 to 14 are missing a lot of data due to there being less than 20 deaths across the majority of the years. Therefore, in this case the 10 to 14 age group was removed. This code can be adjusted if different years and or age groups wanted to be included or excluded in the analysis.
 
 ```{r}
 #| message: false
@@ -72,7 +72,7 @@ sdata_clean <- sdata [, -c(2:40)]
 sdata_clean <- sdata_clean |>  filter (`Age Group` != "10 to 14")
 ```
 
-At this stage the data needed to be allocated the correct data types and converted to a long data format in order for it to work with ggplot2.
+At this stage the data needed to be allocated the correct data types and converted to a long data format for it to work with ggplot2.
 
 ```{r}
 #| message: false
@@ -102,7 +102,7 @@ Lastly, the column name "Age Group" needed to be cleaned for it to run smoothly 
 sdata_long <- rename(sdata_long, Age_Group = 'Age Group')
 ```
 
-After preparing the data, it is in a much better format in order to begin data visualisation.
+After preparing the data, it is in a much better format to begin data visualisation.
 
 ```{r}
 #| echo: false
@@ -111,9 +111,7 @@ head(sdata_long)
 
 ## Visualisations
 
-All visualitions can be clicked on to view in a zoomed format. Add little intro/summary here...
-
-### Visualisation 1
+Visualisation one and two can be selected and viewed in a zoomed format. The final visualisation is interactive, and you can hover over the graph for more information on the data. Each visualisation displayed the data in different ways and highlighted what needed to be changed and added to reach the final visualisation. While progressing through each stage it became clearer what the final visualisation needed to include.
 
 ```{r}
 sdata_bar <- ggplot(data = sdata_long,
@@ -163,13 +161,13 @@ sdata_scatter <- ggplot(sdata_long, aes(x = Age_Group, y = Suicide_Rate, colour 
 sdata_scatter
 ```
 
-This visualisation shows the distribution of the data all together with each year identifiable by colour. The scatter plot shows nicely how each year is very similar to each other in terms of suicide rates but you can clearly see how the suicide rate changes in each year and age group. This visualisation shows the data in a clearer way and it is easier to see the difference between points. In the scatter plot it is easier to see that in certain year groups there are bigger changes between suicide rates across age groups. For example in most cases the points follow a flow with a steady increase and decrease but in 2020 there was a drop in suicide rates in the age group 40 to 44 before spiking back up in the 45 to 49 age group. The scatter plot aids in demonstrating sudden increases or decreases of suicide rates within each year group as the points show that they fall further from the flow of the majority of the data.
+This visualisation shows the distribution of the data all together with each year identifiable by colour. The scatter plot shows nicely how each year is very similar to each other in terms of suicide rates, but you can clearly see how the suicide rate changes in each year and age group. This visualisation shows the data in a clearer way, and it is easier to see the difference between points. In the scatter plot it is easier to see that in certain year groups there are bigger changes between suicide rates across age groups. For example, in most cases the points follow a flow with a steady increase and decrease but in 2020 there was a drop in suicide rates in the age group 40 to 44 before spiking back up in the 45 to 49 age group. The scatter plot aids in demonstrating sudden increases or decreases of suicide rates within each year group as the points show that they fall further from the flow of the majority of the data.
 
-To highlight the most current data set that was measured a line linking each data point for 2025 was added to the plot. This line brings the 2025 data set to the forefront of the plot and allows it to be the most important which is one of the aims of this project. It highlights the very top point demonstrating that the the most current at risk age group of suicide is 50 to 54 years. In the scatter plot you can also see that the suicide rate within this age group has been increasing each year since 2020. By adding this line it showed how it makes it easier to follow the data across the age groups for 2025 and therefore led to the decision of the use of a spaghetti plot as the final visualisation of the data set.
+To highlight the most current data set that was measured a line linking each data point for 2025 was added to the plot. This line brings the 2025 data set to the forefront of the plot and allows it to be the most important which is one of the aims of this project. It highlights the very top point demonstrating that the most current at-risk age group of suicide is 50 to 54 years. In the scatter plot you can also see that the suicide rate within this age group has been increasing each year since 2020. By adding this line, it showed how it makes it easier to follow the data across the age groups for 2025 and therefore led to the decision of the use of a spaghetti plot as the final visualisation of the data set.
 
 ### Final Visualisation
 
-For the final visualisation I created a colour blind accessible colour scheme using the ........ palette which I added to the plot to colour the legend based on year. Add explanation about x-axis and why it is this way round.
+For the final visualisation I created an accessible colour scheme selecting colours from the Okabe-Ito palette which are distinguishable for those with colour blindness. This colour scheme was applied to the plot to create a key for the legend. In all visualisations it was considered whether the x-axis should be years and the lines in the graph represent each age group. However, this way made the graph more difficult to read as more colours would be needed and it becomes harder to distinguish between the age groups represented on the graph. In addition to this, the legend becomes a long list, and it does not look visually pleasing. Therefore, it was decided that the best way was to display the age groups across the x-axis and grouping them by year.
 
 ```{r}
 #Creating a colour palette
@@ -177,18 +175,19 @@ colourblindsafepalette <- c("#D55E00", "#009E73", "#F0E442", "#56B4E9","#CC79A7"
 ```
 
 ```{r}
+#Code to produce final visualisation
 sdata_spaghettiplot <- ggplot(data = sdata_long,
                                mapping = aes(x = Age_Group, y = Suicide_Rate, colour = Year, group = Year)) +
   geom_line(aes(group = Year, text = paste("Year:", Year)), linewidth = 0.8, alpha = 0.4)+ 
   geom_line(data = sdata_long |> 
-              filter(Year == 2025), linewidth = 0.8, alpha = 0.6,#filtering so 2025 line stands out
+              filter(Year == 2025), linewidth = 0.8, alpha = 0.6, #Filtering so 2025 line stands out
             aes(group = Year, text = paste("Year:", Year)))+
   scale_colour_manual(values = colourblindsafepalette) +
   guides(colour = guide_legend(override.aes = list(linewidth = 1)))+ #Adjusting legend symbol size
-  labs(x = "Age Group", y= "Suicide Rate",
+  labs(x = "Age Group", y= "Suicide Rate",  #Labelling axis
        title = "Suicide Rates in England and Wales from 2020 to 2025",
        subtitle ="Suicide Rates by Age Group and Year")+
-  theme_minimal() +
+  theme_minimal() +    #Setting the theme
   theme(
     text = element_text (family = "serif"),
     plot.title = element_text(size = 15, face = "bold"),
@@ -201,11 +200,10 @@ sdata_spaghettiplot <- ggplot(data = sdata_long,
     legend.title = element_text (size= 12),
     legend.key.size = unit(0.5, "cm")
   )
-
 #Two warnings will pop up ignore these as the text aesthetic is for ggplotly
 ```
 
-After final . Making interactive to make it easier to see the exact suicide rate. Makes it easier to read.
+The next step after running the code for the final visualisation was to make the graph interactive. This is because it allows viewers to explore the graph in more detail and read the data in an easier manner by hovering over each point. However, by doing this some of the layout of the initial graph is overridden by the ggplotly() function so, some details needed to be added back in. For example, the title needs to be made bold, and the subtitle needs to be added back in. Other than this all the other elements are converted correctly into the interactive plot. A tooltip is applied to adjust the hover information, and this is where the text aesthetic comes into play as without this Year is printed in the hover box twice.
 
 ```{r}
 sdata_interactive <- ggplotly(sdata_spaghettiplot, 
@@ -218,10 +216,14 @@ sdata_interactive <- ggplotly(sdata_spaghettiplot,
 sdata_interactive
 ```
 
-Comment on what final graph shows and how it answers the research question.
+This graph provides a clear visualisation of the data set showing the suicide rates in England and Wales from 2020 to 2025 across age ranges. It highlights that in 2025 those aged 50 to 54 had the highest suicide rates suggesting that they are currently the most at risk age group and that this has been the case across most years. With each year group being represented by a line it allows the viewer to easily follow the trajectory of the suicide rates each year as age increases. Overall, the figure shows that as you move up in age group the suicide rate slowly climbs upwards and reaches its peak between 44 to 49 to 50 to 54 before they start declining. This visualisation provides insight that these age groups are more at risk of suicide and targeted intervention such as increased mental health support within these age groups are needed.
 
 ## Summary
 
-Brief thoughts on what you have learnt, what you might do next if you had more time / more data
+In conclusion, the suicide rates in England and Wales from 2020 to 2025 demonstrate that age is an important risk factor in suicide rates because it shows that across the five years rates followed a similar path. This pattern could be important in identifying what factors are present in the at-risk age groups that cause this increase in suicides that are not present in those with lower suicide rates. With additional time and further data, the analysis could be extended by looking at the relationship between other factors and suicide rates such as the economy. For example, the relationship between inflation and or the cost-of-living crisis on suicide rates. Furthermore, it could be of interest to look at suicide rates across age groups before, during and after COVID-19 and whether the impact of the virus and isolation differed in age groups.
 
-Summary of how you used AI to complete your project. = used in accordance to guidelines and as a last resort if the solution to that error could not be found elsewhere.
+During this project, I have learnt how to create multiple visualisations from a data set using code in R studio and decide effectively on the visualisation that reflects the data in the most appropriate way. Using the information provided during the workshops I was able to confidently clean the data set and produce the final visualisation that I was aiming for that provides clear answers to the research question that inspired this project. Outside of the workshop material the project taught me how to find solutions to certain errors or problems I came across through finding coders, who had shared similar problems online. When finding the solution shared by other coders I had to learn how to adapt this into my own code and figure out the best order to run it in. In summary, the project has allowed me to gain confidence in data management and visualisation through learning how to analyse and visualise a data set using code in R studio.
+
+#### AI Declaration
+
+AI was used in this project in accordance with the guidelines laid out in the assessment brief. AI was only used for troubleshooting as a last resort to diagnose error codes.
