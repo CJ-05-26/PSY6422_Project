@@ -72,6 +72,13 @@ sdata_clean <- sdata [, -c(2:40)]
 sdata_clean <- sdata_clean |>  filter (`Age Group` != "10 to 14")
 ```
 
+After selecting the data that will be used for the analysis it was checked for any missing data.
+
+```{r}
+# Checking for missing data
+colSums(is.na(sdata_clean))
+```
+
 At this stage the data needed to be allocated the correct data types and converted to a long data format for it to work with ggplot2.
 
 ```{r}
