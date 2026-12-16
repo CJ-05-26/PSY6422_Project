@@ -174,7 +174,7 @@ To highlight the most current data set that was measured a line linking each dat
 
 ### Final Visualisation
 
-For the final visualisation I created an accessible colour scheme selecting colours from the Okabe-Ito palette which are distinguishable for those with colour blindness. This colour scheme was applied to the plot to create a key for the legend. In all visualisations it was considered whether the x-axis should be years and the lines in the graph represent each age group. However, this way made the graph more difficult to read as more colours would be needed and it becomes harder to distinguish between the age groups represented on the graph. In addition to this, the legend becomes a long list, and it does not look visually pleasing. Therefore, it was decided that the best way was to display the age groups across the x-axis and grouping them by year.
+For the final visualisation I created an accessible colour scheme selecting colours from the Okabe-Ito palette which are distinguishable for those with colour blindness. This colour scheme was applied to the plot to create a key for the legend. In all visualisations it was considered whether the x-axis should be years and the lines in the graph represent each age group. However, this way made the graph more difficult to read as more colours would be needed and it becomes harder to distinguish between the age groups represented on the graph. In addition to this, the legend becomes a long list, and it does not look visually pleasing. Therefore, it was decided that the best way was to display the age groups was across the x-axis and grouping them by year.
 
 ```{r}
 #Creating a colour palette
